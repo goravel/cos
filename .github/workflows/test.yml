@@ -11,11 +11,14 @@ env:
 jobs:
   ubuntu:
     runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        go: ["1.26", "1.27"]
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-go@v7
         with:
-          go-version: 'stable'
+          go-version: ${{ matrix.go }}
       - name: Install dependencies
         run: go mod tidy
       - name: Run tests
